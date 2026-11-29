@@ -4,6 +4,7 @@ using Serilog;
 using StockPilot.API.Middleware;
 using StockPilot.Application;
 using StockPilot.Infrastructure;
+using StockPilot.Infrastructure.Persistence.Seeders;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -71,6 +72,8 @@ builder.Services.AddRateLimiter(options =>
 
 // ── Build App ─────────────────────────────────────────────────────────────────
 var app = builder.Build();
+
+await DbSeeder.SeedAsync(app.Services);
 
 app.UseMiddleware<GlobalExceptionMiddleware>();
 
